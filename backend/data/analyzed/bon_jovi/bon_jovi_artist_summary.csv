@@ -1,0 +1,2 @@
+vocab_richness,unique_words,avg_line_len,repetition_ratio,rhyme_density,sentiment_compound,sentiment_pos,sentiment_neu,sentiment_neg,emotion_anger,emotion_anticipation,emotion_disgust,emotion_fear,emotion_joy,emotion_negative,emotion_positive,emotion_sadness,emotion_surprise,emotion_trust,artist,num_songs,earliest_year,latest_year
+0.561,54.13,6.778,0.439,0.112,0.27,0.146,0.754,0.1,5.83,6.18,4.15,6.9,9.96,12.81,14.16,7.84,5.4,6.98,Bon Jovi,100,1984,2005

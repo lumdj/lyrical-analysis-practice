@@ -1,0 +1,19 @@
+# Ignore environment files
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS cruft
+.DS_Store
+
+# Large source datasets — not needed after extraction into backend/data/genius_subset.csv;
+# see backend/scripts/extract_genius_subset.py to regenerate from a local copy.
+backend/data/song_lyrics.csv
+backend/data/spotify_millsongdata.csv

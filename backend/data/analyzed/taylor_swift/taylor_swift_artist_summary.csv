@@ -1,0 +1,2 @@
+vocab_richness,unique_words,avg_line_len,repetition_ratio,rhyme_density,sentiment_compound,sentiment_pos,sentiment_neu,sentiment_neg,emotion_anger,emotion_anticipation,emotion_disgust,emotion_fear,emotion_joy,emotion_negative,emotion_positive,emotion_sadness,emotion_surprise,emotion_trust,artist,num_songs,earliest_year,latest_year
+0.527,55.06,7.119,0.473,0.086,0.548,0.154,0.77,0.076,3.6,8.42,2.85,5.2,11.65,9.9,16.09,5.75,6.27,8.31,Taylor Swift,100,2002,2013

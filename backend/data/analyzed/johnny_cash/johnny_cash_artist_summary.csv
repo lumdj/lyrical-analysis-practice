@@ -1,0 +1,2 @@
+vocab_richness,unique_words,avg_line_len,repetition_ratio,rhyme_density,sentiment_compound,sentiment_pos,sentiment_neu,sentiment_neg,emotion_anger,emotion_anticipation,emotion_disgust,emotion_fear,emotion_joy,emotion_negative,emotion_positive,emotion_sadness,emotion_surprise,emotion_trust,artist,num_songs,earliest_year,latest_year
+0.625,47.88,8.489,0.375,0.135,0.158,0.134,0.768,0.098,3.72,6.57,2.93,4.85,6.3,9.83,10.25,6.1,3.72,6.35,Johnny Cash,100,1955,2013

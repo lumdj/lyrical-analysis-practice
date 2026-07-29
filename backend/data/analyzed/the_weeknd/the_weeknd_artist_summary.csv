@@ -1,0 +1,2 @@
+vocab_richness,unique_words,avg_line_len,repetition_ratio,rhyme_density,sentiment_compound,sentiment_pos,sentiment_neu,sentiment_neg,emotion_anger,emotion_anticipation,emotion_disgust,emotion_fear,emotion_joy,emotion_negative,emotion_positive,emotion_sadness,emotion_surprise,emotion_trust,artist,num_songs,earliest_year,latest_year
+0.461,58.28,7.746,0.539,0.106,0.379,0.159,0.748,0.093,5.86,9.3,4.25,6.21,15.66,11.96,21.36,7.01,6.38,9.14,The Weeknd,100,2009,2016
