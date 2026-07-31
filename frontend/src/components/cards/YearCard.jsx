@@ -7,19 +7,13 @@ const YearCard = ({ yearEntry, onSelect }) => {
       className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105"
       onClick={onSelect}
     >
-      <div className="relative">
-        <div className="w-full h-32 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
-          <CalendarDays className="w-16 h-16 text-white opacity-50" />
-        </div>
-        <div className="absolute top-2 right-2 bg-black bg-opacity-70 text-white px-2 py-1 rounded text-xs">
-          {yearEntry.songCount} songs
-        </div>
-      </div>
-
       <div className="p-4">
-        <div className="flex items-center gap-2 mb-2">
-          <CalendarDays className="w-4 h-4 text-indigo-600 flex-shrink-0" />
-          <h3 className="text-sm font-bold text-gray-800">{yearEntry.year}</h3>
+        <div className="flex items-center justify-between mb-2">
+          <div className="flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-indigo-600 flex-shrink-0" />
+            <h3 className="text-sm font-bold text-gray-800">{yearEntry.year}</h3>
+          </div>
+          <span className="text-xs text-gray-500">{yearEntry.songCount} songs</span>
         </div>
 
         <div className="space-y-1 text-xs text-gray-600 mb-3">

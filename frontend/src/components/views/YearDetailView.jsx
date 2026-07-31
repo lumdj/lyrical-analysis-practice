@@ -5,6 +5,7 @@ import LoadingSpinner from '../layout/LoadingSpinner';
 import RadarChart from '../charts/RadarChart';
 import WordCloud from '../charts/WordCloud';
 import EmotionChart from '../charts/EmotionChart';
+import MetricStats from '../cards/MetricStats';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 const YearDetailView = ({ year, artistName, onBack }) => {
@@ -40,6 +41,7 @@ const YearDetailView = ({ year, artistName, onBack }) => {
           <div className="h-80">
             <RadarChart metrics={yearData.metrics} name={String(yearData.year)} />
           </div>
+          <MetricStats metrics={yearData.metrics} compact />
         </div>
 
         <div className="lg:col-span-2 space-y-6">
@@ -51,31 +53,6 @@ const YearDetailView = ({ year, artistName, onBack }) => {
             <h2 className="text-xl font-bold text-gray-800 mb-4 text-center">Emotion Breakdown</h2>
             <EmotionChart emotions={yearData.emotionBreakdown} />
           </div>
-        </div>
-      </div>
-
-      {/* Detailed Metrics */}
-      <div className="bg-white rounded-2xl shadow-lg p-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">Detailed Analysis</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {[
-            { label: 'Vocabulary Richness', value: yearData.metrics.vocabularyRichness, format: 'percent' },
-            { label: 'Unique Word Count', value: yearData.metrics.uniqueWordCount, format: 'number' },
-            { label: 'Sentiment Score', value: yearData.metrics.sentimentScore, format: 'percent' },
-            { label: 'Emotion Score', value: yearData.metrics.emotionScore, format: 'percent' },
-            { label: 'Average Line Length', value: yearData.metrics.avgLineLength, format: 'decimal' },
-            { label: 'Rhyme Density', value: yearData.metrics.rhymeDensity, format: 'percent' },
-            { label: 'Repetition Ratio', value: yearData.metrics.repetitionRatio, format: 'percent' }
-          ].map(metric => (
-            <div key={metric.label} className="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 rounded-xl border border-indigo-100">
-              <div className="text-sm font-medium text-gray-600 mb-2">{metric.label}</div>
-              <div className="text-3xl font-bold text-indigo-600">
-                {metric.format === 'percent' ? `${(metric.value * 100).toFixed(1)}%` :
-                 metric.format === 'decimal' ? metric.value.toFixed(1) :
-                 metric.value.toLocaleString()}
-              </div>
-            </div>
-          ))}
         </div>
       </div>
 

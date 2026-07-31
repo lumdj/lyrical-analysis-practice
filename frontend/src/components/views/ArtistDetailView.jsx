@@ -56,14 +56,12 @@ const ArtistDetailView = ({ artistName, onYearSelect, onBack, onPlayGame }) => {
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">{artist.name} - Overall Analysis</h3>
           <div className="h-80">
-            <RadarChart metrics={artist.metrics} name={artist.name} showBaseline />
+            <RadarChart metrics={artist.metrics} name={artist.name} />
           </div>
-          <p className="text-xs text-gray-500 text-center mt-2">
-            Each axis is a percentile rank against every artist in the dataset — the dashed line marks the 50th percentile.
-          </p>
+          <MetricStats metrics={artist.metrics} compact />
         </div>
 
-        <div className="lg:col-span-2 space-y-6">
+        <div className="space-y-6">
           <div className="bg-white rounded-2xl shadow-lg p-8">
             <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">Most Used Words</h3>
             <WordCloud words={artist.wordFrequency} />
@@ -73,24 +71,17 @@ const ArtistDetailView = ({ artistName, onYearSelect, onBack, onPlayGame }) => {
             <EmotionChart emotions={artist.emotionBreakdown} />
           </div>
         </div>
-      </div>
 
-      {/* Numeric metric readouts */}
-      <div className="bg-white rounded-2xl shadow-lg p-8">
-        <h2 className="text-xl font-bold text-gray-800 mb-6">Metrics in Detail</h2>
-        <MetricStats metrics={artist.metrics} />
-      </div>
-
-      {/* Standout tracks across the full catalog */}
-      {!highlightsLoading && highlights.length > 0 && (
-        <div className="bg-white rounded-2xl shadow-lg p-8">
-          <div className="flex items-center gap-2 mb-6">
-            <Star className="w-5 h-5 text-indigo-600" />
-            <h2 className="text-xl font-bold text-gray-800">Standout Tracks</h2>
+        {!highlightsLoading && highlights.length > 0 && (
+          <div className="bg-white rounded-2xl shadow-lg p-8">
+            <div className="flex items-center justify-center gap-2 mb-6">
+              <Star className="w-5 h-5 text-indigo-600" />
+              <h2 className="text-xl font-bold text-gray-800">Standout Tracks</h2>
+            </div>
+            <SongHighlights highlights={highlights} compact />
           </div>
-          <SongHighlights highlights={highlights} />
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Timeline + year breakdown — only shown when the source dataset carries release years */}
       {hasYearData ? (

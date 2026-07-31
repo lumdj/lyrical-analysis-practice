@@ -16,9 +16,31 @@ const formatValue = (value, format) => {
   return value;
 };
 
-const SongHighlights = ({ highlights }) => {
+const SongHighlights = ({ highlights, compact = false }) => {
   if (!highlights || highlights.length === 0) {
     return <div className="text-center text-gray-500 text-sm">No standout tracks available</div>;
+  }
+
+  if (compact) {
+    return (
+      <div className="space-y-3">
+        {highlights.map(h => {
+          const config = HIGHLIGHT_CONFIG[h.label] || { icon: Sparkles, color: 'text-gray-600', bg: 'from-gray-50 to-gray-100', format: 'percent' };
+          const Icon = config.icon;
+
+          return (
+            <div key={h.label} className={`bg-gradient-to-br ${config.bg} rounded-lg p-3 border border-gray-100`}>
+              <div className="flex items-center gap-2 mb-1">
+                <Icon className={`w-3.5 h-3.5 ${config.color} flex-shrink-0`} />
+                <span className="text-[11px] font-bold uppercase tracking-wide text-gray-600">{h.label}</span>
+              </div>
+              <p className="text-sm font-bold text-gray-800 truncate" title={h.title}>{h.title}</p>
+              <p className={`text-xs font-medium ${config.color}`}>{formatValue(h.value, config.format)}</p>
+            </div>
+          );
+        })}
+      </div>
+    );
   }
 
   return (

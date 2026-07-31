@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { gameAPI } from '../services/api';
+import { METRIC_DESCRIPTIONS } from '../utils/metricDescriptions';
 
 export const useGameState = () => {
   const [gameState, setGameState] = useState({
@@ -13,42 +14,12 @@ export const useGameState = () => {
   });
 
   const metrics = [
-    { 
-      key: 'vocabularyRichness', 
-      label: 'Vocabulary Richness', 
-      unit: '%',
-      description: 'Measures the diversity and sophistication of word choice. Higher values indicate more varied and complex vocabulary usage.'
-    },
-    { 
-      key: 'sentimentScore', 
-      label: 'Sentiment Score', 
-      unit: '%',
-      description: 'Analyzes the emotional tone of lyrics. Higher values indicate more positive/uplifting content, lower values more negative/dark themes.'
-    },
-    { 
-      key: 'emotionScore', 
-      label: 'Emotion Score', 
-      unit: '%',
-      description: 'Measures emotional intensity and depth. Higher values indicate more emotionally expressive and passionate lyrics.'
-    },
-    { 
-      key: 'uniqueWordCount', 
-      label: 'Unique Word Count', 
-      unit: '',
-      description: 'Total number of distinct words used across all songs. Higher values indicate broader vocabulary range.'
-    },
-    { 
-      key: 'avgLineLength', 
-      label: 'Average Line Length', 
-      unit: '',
-      description: 'Average number of words per line. Longer lines often indicate more complex, narrative-style lyrics.'
-    },
-    { 
-      key: 'rhymeDensity', 
-      label: 'Rhyme Density', 
-      unit: '%',
-      description: 'Percentage of lines that rhyme with other lines. Higher values indicate more structured, traditional songwriting.'
-    }
+    { key: 'vocabularyRichness', label: 'Vocabulary Richness', unit: '%', description: METRIC_DESCRIPTIONS.vocabularyRichness },
+    { key: 'sentimentScore', label: 'Sentiment Score', unit: '%', description: METRIC_DESCRIPTIONS.sentimentScore },
+    { key: 'emotionScore', label: 'Emotion Score', unit: '%', description: METRIC_DESCRIPTIONS.emotionScore },
+    { key: 'uniqueWordCount', label: 'Unique Word Count', unit: '', description: METRIC_DESCRIPTIONS.uniqueWordCount },
+    { key: 'avgLineLength', label: 'Average Line Length', unit: '', description: METRIC_DESCRIPTIONS.avgLineLength },
+    { key: 'rhymeDensity', label: 'Rhyme Density', unit: '%', description: METRIC_DESCRIPTIONS.rhymeDensity },
   ];
 
   const startNewGame = async (pinnedArtist = null) => {

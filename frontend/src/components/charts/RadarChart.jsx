@@ -1,15 +1,34 @@
 import React from 'react';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Legend } from 'recharts';
+import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 import { getRadarData } from '../../utils/chartHelpers';
+import { METRIC_DESCRIPTIONS } from '../../utils/metricDescriptions';
 
-const CustomRadarChart = ({ metrics, name, color = "#4F46E5", showBaseline = false }) => {
-  const data = getRadarData(metrics).map(item => ({ ...item, baseline: 50 }));
+const RADAR_LABEL_TO_KEY = {
+  'Vocab Richness': 'vocabularyRichness',
+  'Sentiment': 'sentimentScore',
+  'Line Length': 'avgLineLength',
+  'Rhyme Density': 'rhymeDensity',
+  'Repetition': 'repetitionRatio',
+};
+
+const AngleTick = ({ x, y, textAnchor, payload }) => {
+  const description = METRIC_DESCRIPTIONS[RADAR_LABEL_TO_KEY[payload.value]];
+  return (
+    <text x={x} y={y} textAnchor={textAnchor} className="text-xs cursor-help" fill="#666">
+      {description && <title>{description}</title>}
+      {payload.value}
+    </text>
+  );
+};
+
+const CustomRadarChart = ({ metrics, name, color = "#4F46E5" }) => {
+  const data = getRadarData(metrics);
 
   return (
     <ResponsiveContainer width="100%" height="100%">
-      <RadarChart data={data}>
+      <RadarChart data={data} margin={{ top: 15, right: 40, bottom: 15, left: 40 }}>
         <PolarGrid />
-        <PolarAngleAxis dataKey="metric" className="text-xs" />
+        <PolarAngleAxis dataKey="metric" tick={<AngleTick />} />
         <PolarRadiusAxis angle={90} domain={[0, 100]} className="text-xs" />
         <Radar
           name={name}
@@ -19,17 +38,6 @@ const CustomRadarChart = ({ metrics, name, color = "#4F46E5", showBaseline = fal
           fillOpacity={0.2}
           strokeWidth={2}
         />
-        {showBaseline && (
-          <Radar
-            name="Typical artist (50th percentile)"
-            dataKey="baseline"
-            stroke="#9CA3AF"
-            fill="transparent"
-            strokeWidth={1.5}
-            strokeDasharray="4 4"
-          />
-        )}
-        {showBaseline && <Legend />}
       </RadarChart>
     </ResponsiveContainer>
   );
